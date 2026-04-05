@@ -1,0 +1,8 @@
+Name: Alarms
+Id: g=3293e7cd8de0bb06cc725e017a984470
+Type: AlarmsCategoryFolder
+Children:
+- Name: Sine
+  Id: g=c27af310bdbb48236f97257ec4894dd3
+  Type: BaseDataVariableType
+  DataType: Float
