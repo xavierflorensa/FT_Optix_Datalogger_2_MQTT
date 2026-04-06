@@ -271,7 +271,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 230.0
+      Value: 360.0
     - Name: TopMargin
       Type: BaseVariableType
       DataType: Size
@@ -294,14 +294,34 @@ Children:
       Type: BaseDataVariableType
       DataType: LocalizedText
       Children:
-      - Name: DynamicLink
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "/Objects/FT_Optix_Datalogger_2_MQTT/Model/Sine"
+      - Name: StringFormatter1
+        Type: StringFormatter
         Children:
+        - Name: Format
+          Type: BaseDataVariableType
+          DataType: LocalizedText
+          ReferenceType: HasParameter
+          ModellingRule: Optional
+          Value: {"LocaleId":"","Text":"{0:n3}"}
+        - Name: ns=3;Source0
+          Type: BaseDataVariableType
+          DataType: BaseDataType
+          ReferenceType: HasSource
+          Children:
+          - Name: DynamicLink
+            Type: DynamicLink
+            DataType: NodePath
+            Value: "/Objects/FT_Optix_Datalogger_2_MQTT/Model/Sine"
+            Children:
+            - Name: Mode
+              Type: BaseVariableType
+              DataType: DynamicLinkMode
+              ModellingRule: Optional
+              Value: 2
         - Name: Mode
-          Type: BaseVariableType
+          Type: PropertyType
           DataType: DynamicLinkMode
+          ReferenceType: HasComponent
           ModellingRule: Optional
           Value: 2
     - Name: Width
@@ -313,7 +333,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 230.0
+      Value: 360.0
     - Name: TopMargin
       Type: BaseVariableType
       DataType: Size
@@ -342,7 +362,7 @@ Children:
         - Name: Thickness
           Type: BaseDataVariableType
           DataType: Size
-          Value: -1.0
+          Value: 2.0
         - Name: Enabled
           Type: BaseDataVariableType
           DataType: Boolean
@@ -371,7 +391,7 @@ Children:
         - Name: Thickness
           Type: BaseDataVariableType
           DataType: Size
-          Value: -1.0
+          Value: 2.0
         - Name: Enabled
           Type: BaseDataVariableType
           DataType: Boolean
@@ -382,7 +402,7 @@ Children:
           Type: BaseDataVariableType
           DataType: Color
           ModellingRule: Optional
-          Value: "#f3da08"
+          Value: "#04d540"
         - Name: DynamicLink
           Type: DynamicLink
           DataType: NodePath
@@ -406,7 +426,7 @@ Children:
       - Name: Window
         Type: BaseDataVariableType
         DataType: Duration
-        Value: "0:00:00:05.0000000"
+        Value: "0:00:00:20.0000000"
       - Name: Interactive
         Type: BaseDataVariableType
         DataType: Boolean
@@ -489,7 +509,7 @@ Children:
       Type: BaseDataVariableType
       DataType: LocalizedText
       ModellingRule: Optional
-      Value: {"LocaleId":"en-US","Text":"Gaussian"}
+      Value: {"LocaleId":"en-US","Text":"Random Gaussian"}
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -505,6 +525,11 @@ Children:
       DataType: Size
       ModellingRule: Optional
       Value: 40.0
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      ModellingRule: Optional
+      Value: "#0685c5"
   - Name: Label2
     Type: Label
     Children:
@@ -528,6 +553,11 @@ Children:
       DataType: Size
       ModellingRule: Optional
       Value: 40.0
+    - Name: TextColor
+      Type: BaseDataVariableType
+      DataType: Color
+      ModellingRule: Optional
+      Value: "#05d94f"
   - Name: Image1
     Type: Image
     Children:
